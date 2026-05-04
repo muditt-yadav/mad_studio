@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>About — MAD Studio</title><link rel="stylesheet" href="shared.css"/><style>
+.story-sec{padding:6rem 4rem;background:var(--dark);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.story-text p{font-size:.92rem;color:var(--text);line-height:1.95;font-weight:300;margin-top:1.5rem;}
+.story-text p strong{color:var(--white);}
+.story-text blockquote{margin-top:2.5rem;padding:1.5rem 2rem;border-left:2px solid var(--cyan);background:rgba(0,212,255,.04);font-family:'Space Mono',monospace;font-size:.76rem;color:var(--cyan);letter-spacing:.04em;line-height:1.7;font-style:italic;}
+.story-vis{position:relative;height:480px;}
+#svc{position:absolute;inset:0;width:100%;height:100%;}
+.story-badge{position:absolute;bottom:2rem;left:2rem;background:var(--dark2);border:1px solid var(--border);padding:1.5rem;z-index:2;}
+.sbadge-n{font-family:'Unbounded',sans-serif;font-weight:900;font-size:3rem;background:linear-gradient(135deg,var(--white),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.sbadge-l{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-top:.3rem;}
+.stats-band{background:var(--dark3);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background-color:var(--border);}
+.sbox{background:var(--dark3);padding:2.5rem;text-align:center;}
+.sbox-n{font-family:'Unbounded',sans-serif;font-weight:900;font-size:3.5rem;background:linear-gradient(135deg,var(--white),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.sbox-l{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-top:.5rem;}
+.mission-sec{padding:6rem 4rem;background:var(--dark2);}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3rem;}
+.pillar{background:var(--dark2);padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background .4s;}
+.pillar:hover{background:var(--dark3);}
+.pillar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1);}
+.pillar:hover::after{transform:scaleX(1);}
+.pillar-icon{font-size:2.2rem;margin-bottom:1.2rem;}
+.pillar-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:-.01em;margin-bottom:.8rem;transition:color .3s;}
+.pillar:hover .pillar-title{color:var(--cyan);}
+.pillar-desc{font-size:.82rem;color:var(--text);line-height:1.8;font-weight:300;}
+.pillar-bg{position:absolute;top:1rem;right:1rem;font-family:'Unbounded',sans-serif;font-weight:900;font-size:4rem;color:rgba(0,102,255,.04);pointer-events:none;}
+.values-sec{padding:6rem 4rem;background:var(--dark);}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:3rem;}
+.vi{background:var(--dark);padding:2.5rem;display:flex;gap:2rem;align-items:flex-start;transition:background .3s;}
+.vi:hover{background:var(--dark2);}
+.vi-num{font-family:'Unbounded',sans-serif;font-weight:900;font-size:2.5rem;color:rgba(0,102,255,.18);line-height:1;flex-shrink:0;transition:color .3s;}
+.vi:hover .vi-num{color:rgba(0,212,255,.28);}
+.vi-h{font-family:'Unbounded',sans-serif;font-weight:700;font-size:1rem;letter-spacing:-.01em;margin-bottom:.5rem;}
+.vi-p{font-size:.82rem;color:var(--text);line-height:1.8;font-weight:300;}
+.founder-sec{padding:6rem 4rem;background:var(--dark2);}
+.founder-card{display:grid;grid-template-columns:280px 1fr;gap:4rem;align-items:center;margin-top:3rem;background:var(--dark3);border:1px solid var(--border);padding:3rem;}
+.founder-photo{aspect-ratio:1;background:var(--dark2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+#fc{position:absolute;inset:0;width:100%;height:100%;}
+.f-init{position:relative;z-index:2;font-family:'Unbounded',sans-serif;font-weight:900;font-size:3.5rem;background:linear-gradient(135deg,var(--white),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.f-name{font-family:'Unbounded',sans-serif;font-weight:900;font-size:1.8rem;letter-spacing:-.02em;margin-bottom:.3rem;}
+.f-role{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.5rem;}
+.f-bio{font-size:.85rem;color:var(--text);line-height:1.9;font-weight:300;}
+.f-bio strong{color:var(--white);}
+.f-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
+.f-tag{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.1em;border:1px solid var(--border);padding:.2rem .7rem;color:var(--muted2);transition:all .3s;}
+.f-tag:hover{border-color:var(--cyan);color:var(--cyan);}
+.cta-final{background:var(--dark2);padding:5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.cta-final h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(2rem,3.5vw,3.5rem);line-height:.95;letter-spacing:-.02em;}
+.cta-final h2 .grad{background:linear-gradient(135deg,var(--white),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.cta-final p{color:var(--text);font-size:.88rem;line-height:1.8;margin:1.5rem 0 2rem;font-weight:300;}
+.info-boxes{display:flex;flex-direction:column;gap:1rem;}
+.info-box{padding:1.5rem;border:1px solid var(--border);background:var(--dark3);}
+.info-box-lbl{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:.4rem;}
+.info-box-val{font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.1rem;}
+@media(max-width:900px){.story-sec{grid-template-columns:1fr;}.story-vis{height:300px;}.pillars{grid-template-columns:1fr;}.vgrid{grid-template-columns:1fr;}.founder-card{grid-template-columns:1fr;}.stats-band{grid-template-columns:1fr 1fr;}.cta-final{grid-template-columns:1fr;}.story-sec,.mission-sec,.values-sec,.founder-sec,.cta-final{padding:4rem 1.5rem;}}
+</style></head><body>
+<div id="cur"></div><div id="cur2"></div><div id="cur3"></div>
+<nav><a href="index.html" class="nav-logo">MAD STUDIO</a><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="about.html" class="active">About</a></li><li><a href="contact.html" class="nav-cta">Launch Project</a></li></ul></nav>
+<div class="page-banner"><canvas class="page-banner-canvas" id="bc"></canvas><div class="page-banner-content"><div class="page-eyebrow">Our Story</div><div class="page-title"><span class="grad">About</span><br><span class="outline">MAD Studio</span></div><p class="page-desc">Born from the belief that every business deserves world-class creative work — not just the big ones.</p></div></div>
+
+<div class="stats-band"><div class="sbox rv"><div class="sbox-n">50+</div><div class="sbox-l">Projects</div></div><div class="sbox rv d1"><div class="sbox-n">30+</div><div class="sbox-l">Clients</div></div><div class="sbox rv d2"><div class="sbox-n">4</div><div class="sbox-l">Disciplines</div></div><div class="sbox rv d3"><div class="sbox-n">100%</div><div class="sbox-l">Remote Ready</div></div></div>
+
+<div class="story-sec"><div class="story-text rv-l"><div class="sec-eyebrow">The Origin</div><h2 class="sec-h"><span class="grad">The</span> <span class="outline">Story</span></h2><p>MAD Studio was born out of a simple frustration: <strong>too many businesses were settling for mediocre creative work</strong> because world-class agencies were out of reach — too expensive, too slow, too disconnected.</p><p>We started with a powerful belief — that <strong>size doesn't determine quality</strong>. A solo creative with the right skills, tools, and passion can outperform teams of ten.</p><p>Today, MAD Studio is a <strong>full-service creative partner</strong> offering graphic design, web development, video production, and social media growth — all under one roof, with direct communication and obsessive attention to craft.</p><blockquote>"Be MAD About Your Business Growth — because your brand deserves nothing less than extraordinary."</blockquote></div>
+<div class="story-vis rv-r"><canvas id="svc"></canvas><div class="story-badge"><div class="sbadge-n">2026</div><div class="sbadge-l">Founded · India</div></div></div></div>
+
+<div class="mission-sec"><div class="sec-eyebrow rv">Our Foundation</div><h2 class="sec-h rv d1"><span class="grad">Mission</span> <span class="outline">&amp; Vision</span></h2>
+<div class="pillars rv d2"><div class="pillar"><div class="pillar-bg">M</div><div class="pillar-icon">🎯</div><div class="pillar-title">Mission</div><p class="pillar-desc">To deliver exceptional creative work that drives real business growth — making premium quality accessible to every business, regardless of size or budget.</p></div><div class="pillar"><div class="pillar-bg">V</div><div class="pillar-icon">🔭</div><div class="pillar-title">Vision</div><p class="pillar-desc">To become India's most trusted boutique creative studio — known for work that generates measurable, lasting results alongside stunning aesthetics.</p></div><div class="pillar"><div class="pillar-bg">A</div><div class="pillar-icon">⚡</div><div class="pillar-title">Approach</div><p class="pillar-desc">Direct. Fast. Obsessive. We work closely with every client, move with urgency, and never stop until the work is something we're both proud to show the world.</p></div></div></div>
+
+<div class="values-sec"><div class="sec-eyebrow rv">What We Stand For</div><h2 class="sec-h rv d1"><span class="grad">Our</span> <span class="outline">Values</span></h2>
+<div class="vgrid rv d2"><div class="vi"><div class="vi-num">01</div><div><div class="vi-h">Craft First</div><p class="vi-p">Every project gets full attention. No shortcuts, no templates. Every pixel, frame, and line of code is intentional.</p></div></div><div class="vi"><div class="vi-num">02</div><div><div class="vi-h">Results Over Aesthetics</div><p class="vi-p">Beautiful work that doesn't perform is decoration. We build and design with conversions, growth, and impact in mind.</p></div></div><div class="vi"><div class="vi-num">03</div><div><div class="vi-h">Radical Transparency</div><p class="vi-p">Clear pricing, honest timelines, direct communication. You'll always know exactly what's happening with your project.</p></div></div><div class="vi"><div class="vi-num">04</div><div><div class="vi-h">Continuous Growth</div><p class="vi-p">We learn every day — new tools, techniques, trends. Your work benefits from everything we've mastered before yours.</p></div></div></div></div>
+
+<div class="founder-sec"><div class="sec-eyebrow rv">The People</div><h2 class="sec-h rv d1"><span class="grad">The</span> <span class="outline">Founder</span></h2>
+<div class="founder-card rv d2"><div class="founder-photo"><img src="images/mudit.jpg" alt="Mudit Yadav" style="width:100%;height:100%;object-fit:cover;object-position:center top;"></div>
+<div><div class="f-name">MUDIT YADAV</div><div class="f-role">Founder · Creative Director · Developer</div><p class="f-bio">A <strong>22-year-old creative entrepreneur</strong> who turned passion into profession. From logos to landing pages, reels to ad campaigns — Mudit handles it all solo, meaning <strong>faster delivery, direct communication, and zero agency markup</strong>.</p><p class="f-bio" style="margin-top:1rem;">Based in India. Working with clients across the country and worldwide. Driven by the belief that <strong>creative work should make a measurable difference</strong> — not just look good on an agency website.</p><div class="f-tags"><span class="f-tag">Brand Design</span><span class="f-tag">Web Dev</span><span class="f-tag">Video Editing</span><span class="f-tag">Meta Ads</span><span class="f-tag">Motion Design</span><span class="f-tag">Strategy</span></div></div></div></div>
+
+<div class="cta-final"><div class="rv-l"><h2><span class="grad">Let's build</span><br><span class="outline">together.</span></h2><p>Whether you need a logo, a website, a reel, or a full brand overhaul — we're ready. Let's make something extraordinary.</p><a href="contact.html" class="btn-primary"><span>Start a Conversation →</span></a></div>
+<div class="info-boxes rv-r"><div class="info-box"><div class="info-box-lbl">Response Time</div><div class="info-box-val">Within 24 Hours</div></div><div class="info-box"><div class="info-box-lbl">Available For</div><div class="info-box-val">Freelance & Retainers</div></div><div class="info-box"><div class="info-box-lbl">Location</div><div class="info-box-val">India · Worldwide</div></div></div></div>
+
+<footer><div><a href="index.html" class="flogo">MAD STUDIO</a><div class="ftag">Media · Advertising · Development · © 2026</div></div><div class="fmid"><p>Be MAD About Your Business Growth</p><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div><div class="fright"><a href="https://www.instagram.com/mad_studio_officials" class="fsoc">IG</a><a href="https://wa.me/918000632595?text=Hi%20MAD%20Studio!%20%F0%9F%91%8B%0AI%20came%20across%20your%20work%20and%20I%27m%20interested%20in%20discussing%20a%20project.%0A%0ACould%20you%20please%20share%20more%20details%20about%20your%20services%20and%20pricing%3F" target="_blank" class="fsoc">WA</a><a href="#" class="fsoc">LI</a></div></footer>
+<script src="shared.js"></script>
+<script>
+initStarCanvas('bc');
+initTilt('.pillar,.vi');
+(function(){const cv=document.getElementById('svc');if(!cv)return;const ctx=cv.getContext('2d');let W=cv.width=cv.offsetWidth,H=cv.height=cv.offsetHeight;window.addEventListener('resize',()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;});let t=0;function hex(x,y,r,rot){ctx.beginPath();for(let i=0;i<6;i++){const a=rot+i*Math.PI/3;i===0?ctx.moveTo(x+r*Math.cos(a),y+r*Math.sin(a)):ctx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));}ctx.closePath();}(function draw(){ctx.clearRect(0,0,W,H);t+=.004;const hx=[{x:.5,y:.5,r:.32,s:.6},{x:.5,y:.5,r:.22,s:-.9},{x:.5,y:.5,r:.14,s:1.2},{x:.28,y:.3,r:.1,s:.5},{x:.72,y:.7,r:.08,s:-.7}];hx.forEach(h=>{hex(W*h.x,H*h.y,W*h.r,t*h.s);const a=.04+Math.sin(t+h.r)*0.02;ctx.strokeStyle=`rgba(0,212,255,${a+.12})`;ctx.lineWidth=.8;ctx.stroke();ctx.fillStyle=`rgba(0,102,255,${a*.5})`;ctx.fill();});const g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.4);g.addColorStop(0,'rgba(0,100,255,.08)');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);requestAnimationFrame(draw);})();})();
+(function(){const cv=document.getElementById('fc');if(!cv)return;const ctx=cv.getContext('2d');let W=cv.width=cv.offsetWidth,H=cv.height=cv.offsetHeight;let t=0;const rings=[{r:.38,s:.3,a:.15},{r:.27,s:-.5,a:.1},{r:.18,s:.7,a:.08}];(function draw(){ctx.clearRect(0,0,W,H);t+=.005;const g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.45);g.addColorStop(0,'rgba(0,80,200,.2)');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);rings.forEach(r=>{ctx.beginPath();ctx.arc(W/2,H/2,W*r.r,0,Math.PI*2);ctx.strokeStyle=`rgba(0,212,255,${r.a})`;ctx.lineWidth=.8;ctx.stroke();for(let i=0;i<6;i++){const a=t*r.s+i*Math.PI/3;ctx.beginPath();ctx.arc(W/2+W*r.r*Math.cos(a),H/2+W*r.r*Math.sin(a),2,0,Math.PI*2);ctx.fillStyle='rgba(0,212,255,.5)';ctx.fill();}});requestAnimationFrame(draw);})();})();
+</script>
+</body></html>

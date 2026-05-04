@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Work — MAD Studio</title><link rel="stylesheet" href="shared.css"/><style>
+.filter-bar{background:var(--dark2);padding:1.5rem 4rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--border);}
+.filter-lbl{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.2em;color:var(--muted2);margin-right:.4rem;}
+.f-btn{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;padding:.4rem 1rem;border:1px solid var(--border);background:transparent;color:var(--muted2);cursor:none;transition:all .3s;}
+.f-btn:hover,.f-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.05);}
+.work-grid{padding:4rem;background:var(--dark);display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.pc{position:relative;overflow:hidden;background:var(--dark3);cursor:none;transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.pc:hover{transform:translateY(-6px);}
+.pc.lg{grid-column:span 2;}
+.pc-bg{position:absolute;inset:0;transition:transform .7s cubic-bezier(.16,1,.3,1);}
+.pc:hover .pc-bg{transform:scale(1.06);}
+.pc-bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,102,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,102,255,.05) 1px,transparent 1px);background-size:25px 25px;}
+.pc1 .pc-bg{background:radial-gradient(at 30% 40%,rgba(0,102,255,.18),transparent 60%),linear-gradient(135deg,#020210,#050528);}
+.pc2 .pc-bg{background:radial-gradient(at 70% 30%,rgba(0,212,255,.12),transparent 60%),linear-gradient(135deg,#020818,#04101e);}
+.pc3 .pc-bg{background:radial-gradient(at 50% 60%,rgba(119,0,255,.14),transparent 60%),linear-gradient(135deg,#060010,#0e0020);}
+.pc4 .pc-bg{background:radial-gradient(at 40% 40%,rgba(0,102,255,.12),transparent 60%),linear-gradient(135deg,#020215,#040425);}
+.pc5 .pc-bg{background:radial-gradient(at 60% 50%,rgba(0,212,255,.1),transparent 60%),linear-gradient(135deg,#020810,#030f18);}
+.pc6 .pc-bg{background:radial-gradient(at 50% 30%,rgba(119,0,255,.12),transparent 60%),linear-gradient(135deg,#080010,#120020);}
+.pc7 .pc-bg{background:radial-gradient(at 30% 60%,rgba(0,102,255,.15),transparent 60%),linear-gradient(135deg,#020212,#030322);}
+.pc8 .pc-bg{background:radial-gradient(at 70% 40%,rgba(0,212,255,.1),transparent 60%),linear-gradient(135deg,#020a14,#031220);}
+.pc-asp{aspect-ratio:4/3;}
+.pc.lg .pc-asp{aspect-ratio:16/9;}
+.pc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(2,2,10,.92),rgba(2,2,10,.1) 60%,transparent);}
+.pc-info{position:absolute;bottom:0;left:0;right:0;padding:1.8rem;z-index:2;transform:translateY(6px);transition:transform .5s cubic-bezier(.16,1,.3,1);}
+.pc:hover .pc-info{transform:translateY(0);}
+.pc-cat{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:.35rem;}
+.pc-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(.85rem,1.8vw,1.2rem);letter-spacing:-.01em;line-height:1.2;margin-bottom:.4rem;}
+.pc-tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.5rem;}
+.pc-tag{font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.1em;border:1px solid rgba(0,102,255,.22);padding:.1rem .5rem;color:var(--muted2);}
+.pc-h{position:absolute;inset:0;z-index:3;background:rgba(0,102,255,.94);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem;opacity:0;transition:opacity .4s;}
+.pc:hover .pc-h{opacity:1;}
+.pc-h span{font-family:'Unbounded',sans-serif;font-weight:900;font-size:1rem;letter-spacing:.04em;}
+.pc-h small{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.18em;opacity:.65;text-transform:uppercase;}
+.pc::before,.pc::after{content:'';position:absolute;z-index:4;transition:width .4s,height .4s;}
+.pc::before{top:0;left:0;width:14px;height:14px;border-top:1px solid var(--cyan);border-left:1px solid var(--cyan);}
+.pc::after{bottom:0;right:0;width:14px;height:14px;border-bottom:1px solid rgba(0,102,255,.5);border-right:1px solid rgba(0,102,255,.5);}
+.pc:hover::before,.pc:hover::after{width:28px;height:28px;}
+.work-cta{background:var(--dark2);padding:5rem 4rem;text-align:center;}
+.work-cta h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,3.5rem);line-height:1;letter-spacing:-.02em;margin-bottom:1rem;}
+.work-cta p{font-size:.88rem;color:var(--text);max-width:440px;margin:0 auto 2.5rem;line-height:1.8;font-weight:300;}
+@media(max-width:900px){.filter-bar{padding:1.5rem;}.work-grid{grid-template-columns:1fr;padding:2rem 1.5rem;}.pc.lg{grid-column:span 1;}.work-cta{padding:4rem 1.5rem;}}
+</style></head><body>
+<div id="cur"></div><div id="cur2"></div><div id="cur3"></div>
+<nav>
+  <a href="index.html" class="nav-logo">MAD STUDIO</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="work.html" class="active">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Launch Project</a></li>
+  </ul>
+</nav>
+<div class="page-banner"><canvas class="page-banner-canvas" id="bc"></canvas><div class="page-banner-content"><div class="page-eyebrow">Portfolio</div><div class="page-title"><span class="grad">Selected</span><br><span class="outline">Work</span></div><p class="page-desc">Placeholder projects — swap these with real screenshots, mockups, and case studies as you complete work.</p></div></div>
+
+<div class="filter-bar"><span class="filter-lbl">Filter:</span>
+  <button class="f-btn active" data-cat="all">All</button>
+  <button class="f-btn" data-cat="brand">Brand Design</button>
+  <button class="f-btn" data-cat="web">Web / Dev</button>
+  <button class="f-btn" data-cat="video">Video & Reels</button>
+  <button class="f-btn" data-cat="social">Social & Ads</button>
+</div>
+
+<div class="work-grid">
+  <div class="pc pc1 lg" data-cat="brand"><div class="pc-bg"></div><div class="pc-ov"></div><div class="pc-asp"></div><div class="pc-info"><div class="pc-cat">Brand Identity</div><div class="pc-title">TechFlow — Complete Brand System</div><div class="pc-tags"><span class="pc-tag">Logo</span><span class="pc-tag">Brand Guide</span><span class="pc-tag">Social Kit</span></div></div><div class="pc-h"><span>View Project</span><small>Brand · 2025</small></div></div>
+  <div class="pc pc2" data-cat="video"><div class="pc-bg"></div><div class="pc-ov"></div><div class="pc-asp"></div><div class="pc-info"><div class="pc-cat">Video & Reels</div><div class="pc-title">FashionX Viral Reel Campaign</div><div class="pc-tags"><span class="pc-tag">Reels</span><span class="pc-tag">Motion</span></div></div><div class="pc-h"><span>View Project</span><small>Video · 2025</small></div></div>
+  <div class="pc pc3" data-cat="web"><div class="pc-bg"></div><div class="pc-ov"></div><div class="pc-asp"></div><div class="pc-info"><div class="pc-cat">Web Development</div><div class="pc-title">Spice House Restaurant Website</div><div class="pc-tags"><span class="pc-tag">Website</span><span class="pc-tag">E-Commerce</span></div></div><div class="pc-h"><span>View Project</span><small>Web · 2025</small></div></div>
+  <div class="pc pc4" data-cat="social"><div class="pc-bg"></div><div class="pc-ov"></div><div class="pc-asp"></div><div class="pc-info"><div class="pc-cat">Social Media & Ads</div><div class="pc-title">GlowUp Salon — 10x Reach</div><div class="pc-tags"><span class="pc-tag">Meta Ads</span><span class="pc-tag">Instagram</span></div></div><div class="pc-h"><span>View Project</span><small>Social · 2025</small></div></div>
+  <div class="pc pc5" data-cat="brand"><div class="pc-bg"></div><div class="pc-ov"></div><div class="pc-asp"></div><div class="pc-info"><div class="pc-cat">Graphic Design</div><div class="pc-title">Munchbox Food Brand Packaging</div><div class="pc-tags"><span class="pc-tag">Packaging</span><span class="pc-tag">Labels</span></div></div><div class="pc-h"><span>View Project</span><small>Design · 2025</small></div></div>
+  <div class="pc pc6 lg" data-cat="web"><div class="pc-bg"></div><div class="pc-ov"></div><div class="pc-asp"></div><div class="pc-info"><div class="pc-cat">Web Development</div><div class="pc-title">FitLife Gym Management Web App</div><div class="pc-tags"><span class="pc-tag">Web App</span><span class="pc-tag">Dashboard</span><span class="pc-tag">Custom Software</span></div></div><div class="pc-h"><span>View Project</span><small>Software · 2025</small></div></div>
+  <div class="pc pc7" data-cat="brand"><div class="pc-bg"></div><div class="pc-ov"></div><div class="pc-asp"></div><div class="pc-info"><div class="pc-cat">Brand Identity</div><div class="pc-title">LawBook Advocates — Legal Brand</div><div class="pc-tags"><span class="pc-tag">Logo</span><span class="pc-tag">Stationery</span></div></div><div class="pc-h"><span>View Project</span><small>Brand · 2025</small></div></div>
+  <div class="pc pc8" data-cat="video"><div class="pc-bg"></div><div class="pc-ov"></div><div class="pc-asp"></div><div class="pc-info"><div class="pc-cat">Video Editing</div><div class="pc-title">RealState Pro Property Film</div><div class="pc-tags"><span class="pc-tag">Brand Film</span><span class="pc-tag">Color Grade</span></div></div><div class="pc-h"><span>View Project</span><small>Video · 2025</small></div></div>
+</div>
+
+<div class="work-cta rv"><h2><span style="background:linear-gradient(135deg,var(--white),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Ready to be next?</span></h2><p>Your project could be featured here. Let's build something extraordinary together.</p><a href="contact.html" class="btn-primary"><span>Start a Project →</span></a></div>
+
+<footer><div><a href="index.html" class="flogo">MAD STUDIO</a><div class="ftag">Media · Advertising · Development · © 2026</div></div><div class="fmid"><p>Be MAD About Your Business Growth</p><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div><div class="fright"><a href="https://www.instagram.com/mad_studio_officials" class="fsoc">IG</a><a href="https://wa.me/918000632595?text=Hi%20MAD%20Studio!%20%F0%9F%91%8B%0AI%20came%20across%20your%20work%20and%20I%27m%20interested%20in%20discussing%20a%20project.%0A%0ACould%20you%20please%20share%20more%20details%20about%20your%20services%20and%20pricing%3F" target="_blank" class="fsoc">WA</a><a href="#" class="fsoc">LI</a></div></footer>
+<script src="shared.js"></script>
+<script>
+initStarCanvas('bc');
+initTilt('.pc');
+document.querySelectorAll('.f-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cat=btn.dataset.cat;document.querySelectorAll('.pc').forEach(c=>{const show=cat==='all'||c.dataset.cat===cat;c.style.opacity=show?'1':'0.18';c.style.transform=show?'':'scale(.96)';c.style.transition='opacity .4s,transform .4s';});});});
+</script>
+</body></html>
